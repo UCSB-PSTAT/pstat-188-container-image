@@ -12,7 +12,6 @@ RUN mamba install -y --freeze-installed -c conda-forge \
     r-dt \
     r-fivethirtyeight \
     r-kableextra \
-    r-gdal \
     r-ggally \
     r-learnr \
     r-mosaic \
