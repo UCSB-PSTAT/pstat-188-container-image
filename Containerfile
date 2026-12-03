@@ -8,12 +8,11 @@ RUN apt update && \
     apt install -y texlive-full lmodern libbz2-dev nano && \
     apt clean
 
-RUN conda install -y --freeze-installed -c conda-forge \
+RUN mamba install -y --freeze-installed -c conda-forge \
     r-dt \
     r-fivethirtyeight \
     r-kableextra \
     r-ggally \
-    r-leaflet \
     r-learnr \
     r-mosaic \
     r-mosaiccore \
@@ -23,7 +22,7 @@ RUN conda install -y --freeze-installed -c conda-forge \
     r-skimr && mamba clean -afy 
 
 RUN R -e 'pak::pkg_install("OpenIntroStat/cherryblossom")'
-RUN R -e "install.packages(c('Lock5Data','openintro','tutorial.helpers'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
+RUN R -e "install.packages(c('Lock5Data','openintro','tutorial.helpers','leaflet'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
 RUN R -e 'pak::pkg_install("hadley/emo")'
 
 USER $NB_USER
