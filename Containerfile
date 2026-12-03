@@ -5,7 +5,7 @@ LABEL maintainer="LSIT Systems <lsitops@ucsb.edu>"
 USER root
 
 RUN apt update && \
-    apt install -y texlive-full lmodern libbz2-dev nano && \
+    apt install -y texlive-full lmodern libbz2-dev libgdal ligdal-dev nano && \
     apt clean
 
 RUN mamba install -y --freeze-installed -c conda-forge \
@@ -20,11 +20,10 @@ RUN mamba install -y --freeze-installed -c conda-forge \
     r-network \
     r-palmerpenguins \
     r-skimr \
-    r-sf \
-    r-terra && mamba clean -afy 
+        && mamba clean -afy 
 
 RUN R -e 'pak::pkg_install("OpenIntroStat/cherryblossom")'
-RUN R -e "install.packages(c('Lock5Data','openintro','tutorial.helpers','leaflet'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
+RUN R -e "install.packages(c('Lock5Data','openintro','tutorial.helpers','sf','terra','leaflet'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
 RUN R -e 'pak::pkg_install("hadley/emo")'
 
 USER $NB_USER
