@@ -8,7 +8,7 @@ RUN apt update && \
     apt install -y texlive-full lmodern libbz2-dev nano && \
     apt clean
 
-RUN mamba install -y --freeze-installed -c conda-forge \
+RUN conda install -y --freeze-installed -c conda-forge \
     r-dt \
     r-fivethirtyeight \
     r-kableextra \
