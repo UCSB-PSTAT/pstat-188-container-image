@@ -5,7 +5,7 @@ LABEL maintainer="LSIT Systems <lsitops@ucsb.edu>"
 USER root
 
 RUN apt update && \
-    apt install -y texlive-full lmodern libbz2-dev libgdal ligdal-dev nano && \
+    apt install -y texlive-full lmodern libbz2-dev libgdal-dev nano && \
     apt clean
 
 RUN mamba install -y --freeze-installed -c conda-forge \
